@@ -32,3 +32,10 @@ greetUser() {
 {{name.length}}
 {{name.toUpperCase()}}
 {{greetUser()}}
+### Property Binding
+### Class:
+public myID = "testId"
+
+### Templ: 
+<input [id] = "myID" type = "text" value = "vishvas">
+<input id = {{myID}} type = "text" value = "vishvas">
