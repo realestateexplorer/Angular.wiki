@@ -21,3 +21,13 @@ setInterval(myFunction, 1000);
    
 
 https://www.youtube.com/watch?v=0eWrpsCLMJQ&list=PLC3y8-rFHvwhBRAgFinJR8KHIrCdTkZcZ
+Class:
+public name = "codevolution"
+greetUser() {
+    return "Hello " + this.name
+}
+Templ: 
+{{2+2}}
+{{name.length}}
+{{name.toUpperCase()}}
+{{greetUser()}}
