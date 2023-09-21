@@ -35,7 +35,7 @@ greetUser() {
 ### Property Binding
 ### Class:
 public myID = "testId"
-
+public isDisabled = true
 ### Templ: 
 <input [id] = "myID" type = "text" value = "vishvas">
-<input [disabled] = "false" id = {{myID}} type = "text" value = "vishvas">
+<input [disabled] = "isDisabled" id = {{myID}} type = "text" value = "vishvas">
