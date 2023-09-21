@@ -38,4 +38,4 @@ public myID = "testId"
 
 ### Templ: 
 <input [id] = "myID" type = "text" value = "vishvas">
-<input id = {{myID}} type = "text" value = "vishvas">
+<input [disabled] = "false" id = {{myID}} type = "text" value = "vishvas">
