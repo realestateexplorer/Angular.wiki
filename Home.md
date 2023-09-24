@@ -21,6 +21,7 @@ setInterval(myFunction, 1000);
    
 
 [Codevolution](https://www.youtube.com/watch?v=0eWrpsCLMJQ&list=PLC3y8-rFHvwhBRAgFinJR8KHIrCdTkZcZ)
+
 ### Interpolation
 ### Class:
 public name = "codevolution"
@@ -32,6 +33,7 @@ greetUser() {
 {{name.length}}
 {{name.toUpperCase()}}
 {{greetUser()}}
+
 ### Property Binding
 ### Class:
 public myID = "testId"
@@ -39,3 +41,99 @@ public isDisabled = true
 ### Templ: 
 <input [id] = "myID" type = "text" value = "vishvas">
 <input [disabled] = "isDisabled" id = {{myID}} type = "text" value = "vishvas">
+<input bind-disabled = "isDisabled" id = {{myID}} type = "text" value = "vishvas">
+
+### Event Binding
+### Class:
+public greeting = ""
+onClick() {
+    this.greeting = "welcome to codevolution"
+}
+onClick(event) {
+    console.log(event)
+    this.greeting = event.type
+}
+### Templ: 
+<button (click) = "onClick()">Greet</button>
+{{greeting}}
+<button (click) = "onClick($event)">Greet</button>
+<button (click) = "greeting = 'welcome Vishvas'">Greet</button>
+
+### Template Reference Variable
+### Class:
+logMessage(value) {
+    console.log(value)
+}
+### Templ: 
+<input #myInput type = "text">
+<button (click) = "logMessage(myInput.value)">Log</button>
+<button (click) = "logMessage(myInput)">Log</button>
+
+### Two Way Binding
+### Class:
+public name = ""
+### Templ: 
+<input [(ngModel)]="name" type = "text">
+{{name}}
+
+### Component Interaction
+### Class Parent:
+public name = "vishvas"
+public message = ""
+### Templ Parent:
+<app-test (childEvent)="message=$event" [parentData] = "name"></app-test>
+{{message}}
+### Class Child:
+@Input() public parentData
+@Input('parentData') public name 
+@Output() public childEvent = new EventEmitter()
+fireEvent(){
+this.childEvent.emit('Codevolution')
+}
+### Templ Child:
+<h2 {{parentData}}></h2>
+<h2 {{name}}></h2>
+<button (click) = "fireEvent()" >Send Event</button>
+
+### Fetch Data Using Http
+### Class Service:
+@Injectable
+export class EmployeeService {
+    private _url: string = "/assets/data/employees.json"
+    constructor(private hppt: HttpClient)
+    getEmployees(): Observable<IEmployee[]> {
+        return this.http.get<IEmployee[]>(this._url)
+        .catch(this.errorHandler)
+        -------
+        return [
+            {"id": 1, "name": "Andrew", "age": 30},
+            etc
+        ]
+    }
+    errorHandler(error: HttpErrorResponse){
+return Observable.throw(error.message || "Server error")
+    }
+}
+### Interface for Service:
+export interface IEmployee {
+    id: number,
+    name: string,
+    age: number
+}
+### Class for List:
+export class EmployeeListComponent implements OnInit {
+public employees = []
+public errorMsg
+constructor(private _employeeService: EmployeeService ) {}
+
+ngOnInit(){
+    this._employeeService.getEmployees()
+    .subscribe(data => this.employees = data,
+    error => this.errorMsg )
+}
+}
+### Templ for List:
+<h3>{{errorMsg}}</h3>
+<ul *ngFor="let employee of employees">
+{{employee.name}}
+</ul>
