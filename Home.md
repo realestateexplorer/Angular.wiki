@@ -1,3 +1,8 @@
+### Git
+[Using Git with Visual Studio Code (Official Beginner Tutorial)](https://www.youtube.com/watch?v=i_23KUAEtUM)
+[How To Use GitHub + VSCode: Create a Repository & Merge Changes With a Pull Request](https://www.youtube.com/watch?v=eLmpKKaQL54)
+[The EXTREMELY helpful guide to merge conflicts](https://www.youtube.com/watch?v=HosPml1qkrg)
+
 ### Editors
 [https://stackblitz.com](https://stackblitz.com)
 
