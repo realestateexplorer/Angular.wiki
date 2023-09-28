@@ -7,6 +7,12 @@
 
 [The EXTREMELY helpful guide to merge conflicts](https://www.youtube.com/watch?v=HosPml1qkrg)
 
+### Test
+[Angular Unit Testing Course](https://www.youtube.com/playlist?list=PL_euSNU_eLbcqJ6_Z3FOZJ8mLZ2oMFItV)
+[https://github.com/leelanarasimha/Angular-Unit-Testing](https://github.com/leelanarasimha/Angular-Unit-Testing)
+
+1 / 41](https://www.youtube.com/watch?v=VnaDJOucT-4&list=PL_euSNU_eLbcqJ6_Z3FOZJ8mLZ2oMFItV)
+
 ### Editors
 [https://stackblitz.com](https://stackblitz.com)
 
