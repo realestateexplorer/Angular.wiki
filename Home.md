@@ -2,6 +2,8 @@
 
 [Mean stack project from scratch](https://www.youtube.com/playlist?list=PLp50dWW_m40XVtnF0aWp3t1oJIl2lqWe4)
 
+[https://github.com/arctutorials/angular-10-notes](https://github.com/arctutorials/angular-10-notes)
+
 ### Git
 [Using Git with Visual Studio Code (Official Beginner Tutorial)](https://www.youtube.com/watch?v=i_23KUAEtUM)
 
