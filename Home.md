@@ -50,7 +50,9 @@ setInterval(myFunction, 1000);
    
 
 [Codevolution](https://www.youtube.com/watch?v=0eWrpsCLMJQ&list=PLC3y8-rFHvwhBRAgFinJR8KHIrCdTkZcZ)
+
 [Angular-Tutorials](https://github.com/gopinav/Angular-Tutorials)](https://github.com/gopinav/Angular-Tutorials)
+
 [Angular-Forms-Tutorial](https://github.com/gopinav/Angular-Forms-Tutorial)](https://github.com/gopinav/Angular-Forms-Tutorial)
 
 ### Interpolation
