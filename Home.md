@@ -1,3 +1,10 @@
+
+[Net Ninja](https://www.youtube.com/@NetNinja)
+
+[Getting Started with GitHub Pages](https://www.youtube.com/watch?v=QyFcl_Fba-k)
+
+[How to Deploy an Angular App to GitHub Pages (like a PRO)](https://www.youtube.com/watch?v=F3HbnbT1Maw)
+
 ### MEAN Stack
 
 [Mean stack project from scratch](https://www.youtube.com/playlist?list=PLp50dWW_m40XVtnF0aWp3t1oJIl2lqWe4)
