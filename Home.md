@@ -12,6 +12,9 @@
 [https://github.com/arctutorials/angular-10-notes](https://github.com/arctutorials/angular-10-notes)
 
 ### Git
+[Fireship](https://www.youtube.com/@Fireship)
+[13 Advanced (but useful) Git Techniques and Shortcuts](https://www.youtube.com/watch?v=ecK3EnyGD8o)
+
 [Using Git with Visual Studio Code (Official Beginner Tutorial)](https://www.youtube.com/watch?v=i_23KUAEtUM)
 
 [How To Use GitHub + VSCode: Create a Repository & Merge Changes With a Pull Request](https://www.youtube.com/watch?v=eLmpKKaQL54)
