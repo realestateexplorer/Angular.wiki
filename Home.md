@@ -1,3 +1,6 @@
+### Projects
+
+[Learn Angular by Building Real World Apps - 5 Angular Applications from Scratch | 10 Hours](https://www.youtube.com/watch?v=EuJsvyFz2kA)
 
 [Net Ninja](https://www.youtube.com/@NetNinja)
 
