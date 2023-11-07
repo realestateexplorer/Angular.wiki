@@ -2,6 +2,10 @@
 
 [Learn Angular by Building Real World Apps - 5 Angular Applications from Scratch | 10 Hours](https://www.youtube.com/watch?v=EuJsvyFz2kA)
 
+[Code Logic](https://www.youtube.com/@CodeLogicByPrajyot)
+
+[Hospital Management System](https://www.youtube.com/playlist?list=PL1UHgDbN7Tm7k58pRITizSQIzsgEO3Ubr)
+
 ### GitHub
 
 [Net Ninja](https://www.youtube.com/@NetNinja)
