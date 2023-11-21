@@ -1,3 +1,11 @@
+### Angular 17
+
+Monsterlessons Academy
+
+[Angular 17 Features With Examples - You Must Know That](https://www.youtube.com/watch?v=GhNcPbm8w0k)
+
+[https://github.com/monsterlessonsacademy/monsterlessonsacademy/tree/404-angular-17](https://github.com/monsterlessonsacademy/monsterlessonsacademy/tree/404-angular-17)
+
 ### Projects
 
 [Learn Angular by Building Real World Apps - 5 Angular Applications from Scratch | 10 Hours](https://www.youtube.com/watch?v=EuJsvyFz2kA)
