@@ -4,6 +4,8 @@ Monsterlessons Academy
 
 [Angular 17 Features With Examples - You Must Know That](https://www.youtube.com/watch?v=GhNcPbm8w0k)
 
+npx -p @angular/cli@17 ng version
+
 [https://github.com/monsterlessonsacademy/monsterlessonsacademy/tree/404-angular-17](https://github.com/monsterlessonsacademy/monsterlessonsacademy/tree/404-angular-17)
 
 ### Projects
