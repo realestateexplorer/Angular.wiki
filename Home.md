@@ -1,3 +1,17 @@
+### Ai
+
+[Microsoft Azure](https://www.youtube.com/@MicrosoftAzure)
+
+[Azure AI Studio deep dive demo](https://www.youtube.com/watch?v=Qes7p5w8Tz8)
+
+Andrej Karpathy
+
+[{1hr Talk} Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g)
+
+### Microsoft Insights
+
+[Logging, tracing and metrics: instrumentation in .NET and Azure - Alex Thissen - NDC London 2023](https://www.youtube.com/watch?v=CdcApjTBLEM)
+
 ### Angular 17
 
 Monsterlessons Academy
