@@ -1,3 +1,11 @@
+### PowerShell
+
+[Install Azure PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/azure/install-azps-windows?view=azps-11.0.0&tabs=windowspowershell&pivots=windows-psgallery)
+
+[Azure Monitor documentation](https://learn.microsoft.com/en-us/azure/azure-monitor/)
+
+[Manage Application Insights resources by using PowerShell](https://learn.microsoft.com/en-us/azure/azure-monitor/app/powershell)
+
 ### Ai
 
 [Microsoft Azure](https://www.youtube.com/@MicrosoftAzure)
