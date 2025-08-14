@@ -841,3 +841,238 @@ bootstrapApplication(AppComponent, appConfig);
 4.  **Enhanced Testability:** Since `appConfig` is just an object, it's very easy to import it into your test setup (`TestBed.configureTestingModule`) and override or mock providers as needed for your tests.
 5.  **Alignment with Modern Angular:** It is the standard, canonical way to build new Angular applications.
 ***
+How to use Signals in Angular. Provide examples.
+***
+Of course! This is one of the most important topics in modern Angular. Here is a comprehensive guide on how to use Signals, starting from the basics and building up to a practical, complete example.
+
+---
+
+### What are Angular Signals?
+
+A **Signal** is a wrapper around a value that can notify interested consumers when that value changes. It's a new reactivity primitive that allows Angular to track where your state is used and update the UI in a highly efficient, fine-grained way.
+
+**The core benefits are:**
+*   **Simplicity:** Managing state within components becomes much more straightforward.
+*   **Performance:** Enables fine-grained change detection, which is much faster than the traditional Zone.js approach because Angular knows exactly what to update.
+*   **Glitch-Free:** Guarantees that you can't see inconsistent states during a single change cycle.
+
+### The Three Core Primitives of Signals
+
+There are three main functions you need to know: `signal()`, `computed()`, and `effect()`.
+
+#### 1. `signal()` - The Source of Truth
+
+This creates a **writable signal**. It holds a value that you can directly change.
+
+*   **To create:** `const mySignal = signal('initial value');`
+*   **To read the value:** `mySignal()` — you call it like a function.
+*   **To change the value:**
+    *   `.set(newValue)`: Replaces the value completely.
+    *   `.update(currentValue => ...)`: Calculates the new value based on the old one.
+
+**Example: A Simple Counter**
+
+```typescript
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  standalone: true,
+  template: `
+    <p>Count: {{ count() }}</p>
+    <button (click)="increment()">Increment</button>
+    <button (click)="reset()">Reset</button>
+  `,
+})
+export class CounterComponent {
+  // Create a writable signal with an initial value of 0
+  count = signal(0);
+
+  increment() {
+    // Update the signal's value based on its current value
+    this.count.update(currentValue => currentValue + 1);
+  }
+
+  reset() {
+    // Set the signal's value to a new, fixed value
+    this.count.set(0);
+  }
+}
+```
+
+#### 2. `computed()` - For Derived Values
+
+A **computed signal** derives its value from other signals. It is read-only and automatically updates whenever any of the signals it depends on change. It's also highly efficient because it memoizes its value and only re-calculates when necessary.
+
+**Example: Deriving a Full Name**
+
+```typescript
+import { Component, signal, computed } from '@angular/core';
+
+@Component({ /* ... */ })
+export class UserProfileComponent {
+  firstName = signal('John');
+  lastName = signal('Doe');
+
+  // Create a computed signal that depends on firstName and lastName
+  fullName = computed(() => `${this.firstName()} ${this.lastName()}`);
+
+  // When you call this method, firstName changes, which automatically
+  // triggers fullName to re-calculate its value.
+  changeName() {
+    this.firstName.set('Jane');
+  }
+}
+```
+In your template, you would just use `{{ fullName() }}`. You never have to manually update `fullName`.
+
+#### 3. `effect()` - For Side Effects
+
+An **effect** is an operation that runs whenever one of its dependent signals changes. It's perfect for side effects like logging, saving data to `localStorage`, or custom DOM manipulation.
+
+*   Effects always run at least once.
+*   They track their dependencies automatically.
+*   They are primarily for side effects, not for changing other signals.
+
+**Example: Logging Changes**
+
+`effect()` must be created within an "injection context" (like a component's `constructor` or as a property initializer).
+
+```typescript
+import { Component, signal, effect, inject } from '@angular/core';
+
+@Component({ /* ... */ })
+export class LoggerComponent {
+  count = signal(0);
+
+  constructor() {
+    // Create an effect that runs whenever the 'count' signal changes
+    effect(() => {
+      console.log(`The current count is: ${this.count()}`);
+    });
+  }
+
+  // When this is called, the effect will automatically run and log the new value.
+  updateCount() {
+    this.count.set(10); 
+    // Console output: "The current count is: 10"
+  }
+}
+```
+
+---
+
+### Putting It All Together: A Practical To-Do List Example
+
+This example uses `signal`, `computed`, and modern template syntax to create a simple to-do list.
+
+**`todo-list.component.ts`**
+
+```typescript
+import { Component, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+// Define a simple type for our todos
+export interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
+
+@Component({
+  selector: 'app-todo-list',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './todo-list.component.html',
+})
+export class TodoListComponent {
+  // 1. Writable signal to hold the array of all todos
+  todos = signal<Todo[]>([
+    { id: 1, text: 'Learn Signals', completed: true },
+    { id: 2, text: 'Build an app', completed: false },
+    { id: 3, text: 'Deploy it', completed: false },
+  ]);
+
+  // 2. Writable signal for the current filter
+  filter = signal<'all' | 'active' | 'completed'>('all');
+
+  // 3. Computed signal to derive the filtered list of todos
+  filteredTodos = computed(() => {
+    const todos = this.todos();
+    const filter = this.filter();
+
+    switch (filter) {
+      case 'active':
+        return todos.filter(todo => !todo.completed);
+      case 'completed':
+        return todos.filter(todo => todo.completed);
+      default:
+        return todos;
+    }
+  });
+
+  // Method to add a new todo
+  addTodo(input: HTMLInputElement) {
+    const text = input.value.trim();
+    if (text) {
+      this.todos.update(currentTodos => [
+        ...currentTodos,
+        { id: Date.now(), text, completed: false },
+      ]);
+      input.value = '';
+    }
+  }
+
+  // Method to toggle a todo's completed state
+  toggleTodo(id: number) {
+    this.todos.update(todos =>
+      todos.map(todo =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
+  }
+
+  // Method to change the filter
+  changeFilter(newFilter: 'all' | 'active' | 'completed') {
+    this.filter.set(newFilter);
+  }
+}
+```
+
+**`todo-list.component.html`**
+
+```html
+<div>
+  <input #todoInput (keyup.enter)="addTodo(todoInput)" placeholder="What needs to be done?" />
+  
+  <!-- Use the new @for syntax to loop over the computed signal -->
+  <ul>
+    @for (todo of filteredTodos(); track todo.id) {
+      <li 
+        [class.completed]="todo.completed" 
+        (click)="toggleTodo(todo.id)">
+        {{ todo.text }}
+      </li>
+    } @empty {
+      <li>No todos found.</li>
+    }
+  </ul>
+
+  <div>
+    <button (click)="changeFilter('all')" [class.active]="filter() === 'all'">All</button>
+    <button (click)="changeFilter('active')" [class.active]="filter() === 'active'">Active</button>
+    <button (click)="changeFilter('completed')" [class.active]="filter() === 'completed'">Completed</button>
+  </div>
+</div>
+
+<style>
+  .completed { text-decoration: line-through; color: #ccc; }
+  .active { font-weight: bold; }
+</style>
+```
+
+In this example:
+*   The `todos` signal holds the raw state.
+*   The `filter` signal holds the UI state.
+*   The `filteredTodos` **computed** signal reacts to changes in *either* `todos` or `filter` and always provides the correct list to the template, efficiently and automatically. The template is simple because all the logic is handled by the signals.
+***
